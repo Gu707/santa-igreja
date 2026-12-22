@@ -3,8 +3,11 @@
     <a class="-translate-y-[1px] text-2xl font-medium" href="{{ `` | absURL }}"
       >{{ site.Title }}</a
     >
+    {{ $theme_icon := "theme.png" }}
+    {{ if site.Params.monoDarkIcon }}{{ $theme_icon = "theme.svg" }}{{ end }}
     <div
-      class="btn-dark text-[0] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer {{ if site.Params.monoDarkIcon }}[background:url(./theme.svg)_left_center/cover_no-repeat] dark:invert{{ else }}[background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)]{{ end }} dark:[background-position:right]"
+      class="btn-dark text-[0] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer dark:invert {{ if not site.Params.monoDarkIcon }}[transition:_background-position_0.4s_steps(5)]{{ end }} dark:[background-position:right]"
+      style="background-image: url('{{ $theme_icon | relURL }}'); background-size: {{ if site.Params.monoDarkIcon }}cover{{ else }}auto 1.5rem{{ end }}; background-repeat: no-repeat; background-position: left center"
       role="button"
       aria-label="Dark"
     ></div>
@@ -84,7 +87,7 @@
       {{ range . }}<!---->
       <a
         class="h-7 w-7 text-[0] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./{{ . }}.svg)"
+        style="--url: url('{{ printf "%s.svg" . | relURL }}')"
         href="{{ if eq . `rss` }}{{ `index.xml` | absURL }}{{ else if eq . `mastodon` }}{{ index site.Params . }}{{ else }}https://{{ . }}{{ if eq . `threads` }}.net{{ else }}.com{{ end }}/{{ if eq . `linkedin` }}in/{{ end }}{{ index site.Params . }}{{ end }}"
         target="_blank"
         rel="{{ if eq . `rss` }}alternate{{ else }}me{{ end }}"

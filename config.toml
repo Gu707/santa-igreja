@@ -1,19 +1,45 @@
 baseURL = 'https://gu707.github.io/santa-igreja/'
-languageCode = 'pt-br'
+languageCode = 'pt-BR'
 title = 'Salve Maria!'
 paginate = 5
-theme = "paper"
-DefaultContentLanguage = "pt-br"
-
-# See https://github.com/gohugoio/hugo/issues/7228#issuecomment-714490456
-
+theme = 'paper'
+defaultContentLanguage = 'pt-br'
+mainSections = ['post']
+timeout = '30s'
+enableInlineShortcodes = true
 
 [params]
   color = 'linen'
-
   github = 'gu707'
   instagram = 'gugaj4coree'
-
-avatar = ''
+  avatar = ''
   name = 'Gustavo Silva Araujo'
   bio = 'Tenho a alegria de criar esse blogue para compartilhar com todos que desejam aprender sobre a nossa santa igraja catolica.'
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+  series = 'series'
+
+[privacy]
+  [privacy.vimeo]
+    disabled = false
+    simple = true
+
+  [privacy.twitter]
+    disabled = false
+    enableDNT = true
+    simple = true
+    disableInlineCSS = true
+
+  [privacy.instagram]
+    disabled = false
+    simple = true
+
+  [privacy.youtube]
+    disabled = false
+    privacyEnhanced = true
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
